@@ -24,14 +24,23 @@ const User = () => {
     console.log(id);
 
   return (
-    <div>User page
-        {data?<div>
-            <h2>{data.title}</h2>
-            <p>{data.body}</p>
-        </div>:null}
-        <Link to="/contact">Back</Link>
+    <div className="page-container">
+      <nav>
+        <Link to="/">Home</Link>
+        <Link to="/about">About</Link>
+        <Link to="/contact">Contact</Link>
+      </nav>
+      <h1>Post Details</h1>
+      {data.title ? (
+        <div className="user-detail">
+          <h2>{data.title}</h2>
+          <p>{data.body}</p>
+        </div>
+      ) : (
+        <div className="loading">Loading...</div>
+      )}
+      <Link to="/contact" className="back-button">← Back to Contact</Link>
     </div>
-
   )
 }
 
